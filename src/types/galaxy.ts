@@ -147,3 +147,48 @@ export interface GalaxySession {
   friendCount: number;
   mode: 'collide' | 'claim';
 }
+
+/** Message type for conversations between friends */
+export type MessageType = 'text' | 'voice' | 'photo' | 'reaction';
+
+export interface Message {
+  id: string;
+  conversationId: string;
+  senderId: string;
+  senderName: string;
+  type: MessageType;
+  content: string;
+  timestamp: string;
+  read: boolean;
+}
+
+export interface Conversation {
+  id: string;
+  participants: string[];
+  participantNames: Record<string, string>;
+  lastMessage: string;
+  lastMessageTime: string;
+  unreadCount: number;
+}
+
+/** Memory entry for preserving special moments */
+export interface Memory {
+  id: string;
+  title: string;
+  description?: string;
+  photos?: string[];
+  voiceNote?: string;
+  date: string;
+  associatedFriendIds: string[];
+  associatedConstellationId?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/** Voice note recording state */
+export interface VoiceNote {
+  id: string;
+  recording?: string;
+  duration: number;
+  timestamp: string;
+}
