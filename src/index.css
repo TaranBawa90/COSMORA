@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Figma Design System — Celestial Surface Tokens */
+    --bg-void: #05070e;
+    --bg-nebula: #0b1021;
+    --surface-glass: rgba(13, 18, 34, 0.72);
+    --surface-glass-elevated: rgba(20, 27, 49, 0.86);
+    --border-glass: rgba(255, 255, 255, 0.09);
+    --border-glass-hover: rgba(255, 255, 255, 0.2);
+
+    /* Figma Design System — Typography */
+    --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Figma Design System — Three Constellation Group Tokens */
+    --group-school: #f59e0b;
+    --group-school-glow: #fde68a;
+    --group-college: #38bdf8;
+    --group-college-glow: #bae6fd;
+    --group-hometown: #a855f7;
+    --group-hometown-glow: #e9d5ff;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: var(--bg-void);
+    color: #f8fafc;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Glassmorphic HUD Panel from Figma Spec */
+.glass-panel {
+  background: var(--surface-glass);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  border: 1px solid var(--border-glass);
+  box-shadow:
+    0 20px 50px -12px rgba(2, 4, 12, 0.78),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+}
+
+.glass-panel-elevated {
+  background: var(--surface-glass-elevated);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 24px 64px -12px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Subtle custom scrollbars for friend list & settings */
+.galaxy-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.galaxy-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.galaxy-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
+}
+
+.galaxy-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.42);
+}
+
+/* Custom Celestial Range Input */
+input[type='range'].galaxy-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.11);
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].galaxy-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #f8fafc;
+  border: 2px solid #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type='range'].galaxy-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.9);
+}
+
+input[type='range'].galaxy-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #f8fafc;
+  border: 2px solid #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
+  transition: transform 0.15s ease;
+}
